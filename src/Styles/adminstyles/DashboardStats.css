@@ -1,0 +1,408 @@
+/* Dashboard Stats Styles */
+.dashboard-stats {
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.dashboard-stats h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Stat Card Base Styles */
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card:hover::before {
+  background: inherit;
+}
+
+/* Card Color Variants */
+.stat-card.revenue { 
+  border-left-color: #10b981;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+.stat-card.users { 
+  border-left-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+.stat-card.vehicles { 
+  border-left-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+}
+
+.stat-card.rentals { 
+  border-left-color: #ef4444;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+}
+
+.stat-card.fleet { 
+  border-left-color: #8b5cf6;
+  background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+}
+
+/* Stat Icon Styles */
+.stat-icon {
+  font-size: 2rem;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Icon colors matching card themes */
+.stat-card.revenue .stat-icon { background: #d1fae5; color: #065f46; }
+.stat-card.users .stat-icon { background: #dbeafe; color: #1e40af; }
+.stat-card.vehicles .stat-icon { background: #fef3c7; color: #92400e; }
+.stat-card.rentals .stat-icon { background: #fecaca; color: #991b1b; }
+.stat-card.fleet .stat-icon { background: #e9d5ff; color: #7c3aed; }
+
+/* Stat Content Styles */
+.stat-content {
+  flex: 1;
+  min-width: 0; /* Prevents text overflow */
+}
+
+.stat-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Trend Indicators */
+.stat-trend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+}
+
+.stat-trend.positive { 
+  background: #d1fae5; 
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.stat-trend.optimal { 
+  background: #d1fae5; 
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.stat-trend.warning { 
+  background: #fef3c7; 
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.stat-trend.negative { 
+  background: #fecaca; 
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.stat-info {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Development Notice */
+.dev-notice {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border: 1px solid #90caf9;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+}
+
+.dev-notice p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1565c0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dev-notice strong {
+  font-weight: 700;
+}
+
+/* Loading States */
+.stat-card.loading {
+  background: #f8fafc;
+  border-left-color: #d1d5db;
+}
+
+.skeleton-line {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-line.short {
+  height: 16px;
+  width: 60%;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-line.long {
+  height: 24px;
+  width: 80%;
+  margin-bottom: 0.25rem;
+}
+
+.skeleton-line.trend {
+  height: 12px;
+  width: 40%;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Error States */
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #991b1b;
+}
+
+.error-message h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.error-message p {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.error-message strong {
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-stats {
+    padding: 0 0.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    padding: 1.25rem;
+  }
+  
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.75rem;
+  }
+  
+  .stat-value {
+    font-size: 1.75rem;
+  }
+  
+  .dev-notice {
+    margin-top: 1.5rem;
+    padding: 1rem;
+  }
+  
+  .dev-notice p {
+    font-size: 0.875rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  
+  .stat-icon {
+    margin-bottom: 0.75rem;
+  }
+  
+  .stat-content h3 {
+    font-size: 0.8rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  .dashboard-stats h2 {
+    color: #f9fafb;
+    border-bottom-color: #374151;
+  }
+  
+  .stat-card {
+    background: #1f2937;
+    border-left-color: #4b5563;
+  }
+  
+  .stat-card.revenue { background: linear-gradient(135deg, #064e3b 0%, #1f2937 100%); }
+  .stat-card.users { background: linear-gradient(135deg, #1e3a8a 0%, #1f2937 100%); }
+  .stat-card.vehicles { background: linear-gradient(135deg, #78350f 0%, #1f2937 100%); }
+  .stat-card.rentals { background: linear-gradient(135deg, #7f1d1d 0%, #1f2937 100%); }
+  .stat-card.fleet { background: linear-gradient(135deg, #5b21b6 0%, #1f2937 100%); }
+  
+  .stat-content h3 {
+    color: #d1d5db;
+  }
+  
+  .stat-value {
+    background: linear-gradient(135deg, #f9fafb, #d1d5db);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stat-info {
+    color: #9ca3af;
+  }
+  
+  .dev-notice {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    border-color: #3b82f6;
+    color: #dbeafe;
+  }
+}
+
+/* Animation for card entrance */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card {
+  animation: cardEntrance 0.6s ease-out;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+.stat-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Print Styles */
+@media print {
+  .stat-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #d1d5db;
+  }
+  
+  .stat-card:hover {
+    transform: none;
+  }
+  
+  .dev-notice {
+    display: none;
+  }
+}

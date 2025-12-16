@@ -1,0 +1,352 @@
+/* src/components/Admin/AdminLayout.css */
+
+/* Admin Layout Styles */
+.admin-layout {
+  display: flex;
+  min-height: calc(100vh - 80px); /* Account for navbar */
+  background: #f8fafc;
+}
+
+/* Main content area that accounts for sidebar */
+.admin-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 260px; /* Same as sidebar width */
+  transition: margin-left 0.3s ease; /* Smooth transition when sidebar collapses */
+}
+
+/* When sidebar is collapsed */
+.admin-sidebar.collapsed ~ .admin-main-content {
+  margin-left: 70px; /* Same as collapsed sidebar width */
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 80px);
+}
+
+/* Header styles */
+.admin-header {
+  background: white;
+  padding: 0 2rem;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Loading States */
+.admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  text-align: center;
+}
+
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error States */
+.admin-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin: 2rem;
+  color: #991b1b;
+}
+
+.admin-error h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.admin-error p {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+/* Development Notice */
+.dev-notice {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border: 1px solid #90caf9;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+}
+
+.dev-notice p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1565c0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dev-notice strong {
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .admin-main-content {
+    margin-left: 0;
+  }
+  
+  .admin-sidebar.collapsed ~ .admin-main-content {
+    margin-left: 0;
+  }
+  
+  /* Mobile sidebar overlay */
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .admin-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  
+  .admin-sidebar.mobile-open ~ .admin-main-content {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 1rem;
+  }
+  
+  .admin-header {
+    padding: 0 1rem;
+    height: 70px;
+  }
+  
+  .admin-error {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .dev-notice {
+    margin-top: 1.5rem;
+    padding: 1rem;
+  }
+  
+  .dev-notice p {
+    font-size: 0.875rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding: 0.75rem;
+  }
+  
+  .admin-header {
+    padding: 0 0.75rem;
+    height: 60px;
+  }
+  
+  .admin-error {
+    margin: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .admin-sidebar {
+    display: none;
+  }
+  
+  .admin-main-content {
+    margin-left: 0 !important;
+  }
+  
+  .admin-header {
+    display: none;
+  }
+  
+  .admin-content {
+    padding: 0;
+  }
+}
+/* src/Styles/adminstyles/AdminLayout.css */
+
+/* Admin Layout Styles */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* Main content area that accounts for sidebar */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 260px; /* Same as sidebar width */
+  transition: margin-left 0.3s ease; /* Smooth transition when sidebar collapses */
+}
+
+/* When sidebar is collapsed */
+.admin-sidebar.collapsed ~ .admin-main {
+  margin-left: 70px; /* Same as collapsed sidebar width */
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 80px);
+}
+
+/* Header styles */
+.admin-header {
+  background: white;
+  padding: 0 2rem;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Loading States */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+}
+
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin: 2rem;
+  color: #991b1b;
+}
+
+.error-message h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* Development Notice */
+.dev-notice {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border: 1px solid #90caf9;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+}
+
+.dev-notice p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1565c0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .admin-main {
+    margin-left: 0;
+  }
+  
+  .admin-sidebar.collapsed ~ .admin-main {
+    margin-left: 0;
+  }
+  
+  /* Mobile sidebar overlay */
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .admin-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  
+  .admin-sidebar.mobile-open ~ .admin-main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 1rem;
+  }
+  
+  .admin-header {
+    padding: 0 1rem;
+    height: 70px;
+  }
+  
+  .error-message {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding: 0.75rem;
+  }
+  
+  .admin-header {
+    padding: 0 0.75rem;
+    height: 60px;
+  }
+}
